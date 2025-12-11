@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>CSE Course Analytics Dashboard</h4>
+        <a href="/" class="btn btn-primary">Back to Recommendations</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Course Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Course ID</th>
+                                    <th>Course Name</th>
+                                    <th>Average Rating</th>
+                                    <th>No. of Ratings</th>
+                                    <th>Department</th>
+                                    <th>Domain</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in stats %}
+                                <tr>
+                                    <td>{{ row.course_id }}</td>
+                                    <td>{{ row.course_name }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if row.avg_rating >= 4.0 %}success{% elif row.avg_rating >= 3.0 %}warning{% else %}danger{% endif %}">
+                                            {{ row.avg_rating }}
+                                        </span>
+                                    </td>
+                                    <td>{{ row.num_ratings }}</td>
+                                    <td>{{ row.department }}</td>
+                                    <td>{{ row.domain }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Top Rated CSE Courses</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        {% for course in top_rated %}
+                        <li class="mb-2">
+                            <strong>{{ course.course_name }}</strong> - 
+                            <span class="badge bg-success">{{ course.avg_rating }}</span>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Most Popular CSE Courses</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        {% for course in most_popular %}
+                        <li class="mb-2">
+                            <strong>{{ course.course_name }}</strong> - 
+                            <span class="badge bg-primary">{{ course.num_ratings }} ratings</span>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

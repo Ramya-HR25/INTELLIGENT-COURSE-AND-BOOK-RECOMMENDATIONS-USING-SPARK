@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <div class="jumbotron bg-primary text-white p-4 rounded mb-4">
+        <h1 class="display-4">🎓 CSE Learning Hub</h1>
+        <p class="lead">Your personalized learning companion with intelligent recommendations</p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">📚 20+</h5>
+                    <p class="card-text">Courses Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">📖 20+</h5>
+                    <p class="card-text">Books Catalog</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">👥 15+</h5>
+                    <p class="card-text">Active Students</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">⭐ 4.5</h5>
+                    <p class="card-text">Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Features -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🎯 Personalized Recommendations</h5>
+                    <p class="card-text">Get course and book recommendations based on your interests and progress</p>
+                    <a href="/" class="btn btn-primary">Get Recommendations</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🧭 Learning Paths</h5>
+                    <p class="card-text">Follow structured learning paths in your chosen domain</p>
+                    <a href="/learning_path/1/AI" class="btn btn-success">Explore AI Path</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📊 Progress Tracking</h5>
+                    <p class="card-text">Monitor your learning progress and achievements</p>
+                    <a href="/student_progress/1" class="btn btn-info">View Progress</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Features -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🔥 Trending Items</h5>
+                    <p class="card-text">Discover what's popular among students</p>
+                    <a href="/trending_items" class="btn btn-warning">View Trending</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📈 Analytics Dashboard</h5>
+                    <p class="card-text">Insights into course popularity and ratings</p>
+                    <a href="/analytics" class="btn btn-secondary">View Analytics</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Similar Books</h5>
+                    <p class="card-text">Find books similar to your favorites</p>
+                    <a href="/similar_books/1" class="btn btn-dark">Find Similar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">How It Works</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <div class="rounded-circle bg-primary text-white mx-auto mb-2" style="width: 50px; height: 50px; line-height: 50px;">1</div>
+                    <h6>Register & Profile</h6>
+                    <p class="small">Create your profile with interests and academic details</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="rounded-circle bg-success text-white mx-auto mb-2" style="width: 50px; height: 50px; line-height: 50px;">2</div>
+                    <h6>Get Recommendations</h6>
+                    <p class="small">Receive personalized course and book suggestions</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="rounded-circle bg-info text-white mx-auto mb-2" style="width: 50px; height: 50px; line-height: 50px;">3</div>
+                    <h6>Learn & Track</h6>
+                    <p class="small">Follow learning paths and track your progress</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="rounded-circle bg-warning text-white mx-auto mb-2" style="width: 50px; height: 50px; line-height: 50px;">4</div>
+                    <h6>Advance & Excel</h6>
+                    <p class="small">Discover new topics and improve your skills</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

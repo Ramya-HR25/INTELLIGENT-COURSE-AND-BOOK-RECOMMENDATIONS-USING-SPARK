@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    {% if error %}
+    <div class="alert alert-danger">
+        <h4>Error</h4>
+        <p>{{ error }}</p>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+    {% else %}
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📚 Books Similar to "{{ book_title }}"</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Author:</strong> {{ book_author }}</p>
+            <p><strong>Domain:</strong> <span class="badge bg-secondary">{{ book_domain }}</span></p>
+        </div>
+    </div>
+
+    <!-- Similar Books -->
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Recommended Similar Books</h5>
+        </div>
+        <div class="card-body">
+            {% if similar_books %}
+            <div class="row">
+                {% for book in similar_books %}
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ book.title }}</h6>
+                            <p class="card-text">
+                                <small class="text-muted">by {{ book.author }}</small><br>
+                                <span class="badge bg-secondary">{{ book.domain }}</span>
+                                <span class="badge bg-primary">Rating: {{ book.avg_rating }}</span>
+                                <span class="badge bg-info">Similarity: {{ book.similarity_score }}</span>
+                                {% if book.youtube_url %}
+                                <a href="{{ book.youtube_url }}" target="_blank" class="badge bg-danger">▶ YouTube</a>
+                                {% endif %}
+                            </p>
+                            {% if book.description %}
+                            <p class="card-text">{{ book.description[:100] }}...</p>
+                            {% endif %}
+                            <div class="mt-2">
+                                <a href="/similar_books/{{ book.book_id }}" class="btn btn-sm btn-outline-primary">Find More Like This</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-warning">
+                No similar books found.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="mt-3">
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+        <a href="/unified_recommendations/1" class="btn btn-info">View Recommendations</a>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

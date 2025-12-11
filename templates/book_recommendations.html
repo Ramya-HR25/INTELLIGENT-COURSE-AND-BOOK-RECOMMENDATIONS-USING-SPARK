@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>📚 Book Recommendations</h4>
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Recommended Books</h5>
+        </div>
+        <div class="card-body">
+            <p>Discover the best books tailored to your interests and learning goals</p>
+            
+            {% if books %}
+            <div class="row">
+                {% for book in books %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ book.title }}</h5>
+                            <p class="card-text">
+                                <small class="text-muted">by {{ book.author }}</small><br>
+                                <span class="badge bg-secondary">{{ book.domain }}</span>
+                                <span class="badge bg-primary">Rating: {{ book.avg_rating|round(1) }}</span>
+                                {% if book.domain_match %}
+                                <span class="badge bg-success">✓ Interest Match</span>
+                                {% endif %}
+                            </p>
+                            {% if book.description %}
+                            <p class="card-text">{{ book.description[:100] }}...</p>
+                            {% endif %}
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between">
+                                {% if book.youtube_url %}
+                                <a href="{{ book.youtube_url }}" target="_blank" class="btn btn-sm btn-danger">
+                                    <i class="fab fa-youtube"></i> YouTube
+                                </a>
+                                {% endif %}
+                                <a href="/similar_books/{{ book.book_id }}" class="btn btn-sm btn-outline-primary">Similar Books</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <h5>No Book Recommendations Available</h5>
+                <p>We couldn't find any book recommendations based on your profile. Try updating your domain interests or explore our book catalog.</p>
+                <a href="/books" class="btn btn-primary">Browse All Books</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-3">
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+        <a href="/unified_recommendations/1" class="btn btn-info">View Course Recommendations</a>
+    </div>
+</div>
+
+{% endblock %}

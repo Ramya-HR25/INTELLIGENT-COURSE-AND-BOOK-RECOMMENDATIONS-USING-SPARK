@@ -1,0 +1,23 @@
+student_id,name,branch,semester,cgpa,domains
+1,Alice,CSE,5,8.3,AI|Systems
+2,Bob,CSE,4,7.9,Programming|Web
+3,Charlie,ECE,6,7.2,Systems
+4,Diana,CSE,7,9.1,AI|Data
+5,Eve,ME,3,6.8,Systems
+6,Frank,CSE,4,7.5,Programming|Systems
+7,Grace,CSE,3,8.0,Web|Programming
+8,Hank,ECE,7,6.5,Systems
+9,Ivy,CSE,6,8.7,AI|Data
+10,Jack,CSE,3,7.2,Programming
+11,Kate,CSE,5,8.9,AI|Systems
+12,Liam,CSE,2,6.5,Programming
+13,Mia,CSE,6,9.2,Data|AI
+14,Noah,CSE,4,7.8,Web|Security
+15,Olivia,CSE,7,9.0,Security|Systems
+16,ramya,CSE,6,10,AI|Programming
+17,Test Student,CSE,4,8.5,AI|Programming
+18,Thanu,CSE,8,8,
+19,shobha,ME,8,10,
+20,prajwal,CSE,2,8.8,
+21,rudra,ME,8,10,
+22,Ramya H R,CSE,7,8.6,

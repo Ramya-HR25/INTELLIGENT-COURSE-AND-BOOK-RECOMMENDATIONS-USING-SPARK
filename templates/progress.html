@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    {% if error %}
+    <div class="alert alert-danger">
+        <h4>Error</h4>
+        <p>{{ error }}</p>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+    {% else %}
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📊 Student Progress Dashboard</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Student ID:</strong> {{ student_id }}</p>
+                    <p><strong>Name:</strong> {{ student_name }}</p>
+                    <p><strong>Branch:</strong> {{ student_branch }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Semester:</strong> {{ student_semester }}</p>
+                    <p><strong>CGPA:</strong> 
+                        <span class="badge bg-{% if student_cgpa >= 8.5 %}success{% elif student_cgpa >= 7.0 %}warning{% else %}danger{% endif %}">
+                            {{ student_cgpa }}
+                        </span>
+                    </p>
+                    {% if student_domains %}
+                    <p><strong>Interests:</strong> <span class="badge bg-info">{{ student_domains }}</span></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Statistics -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">{{ progress_stats.total_courses }}</h5>
+                    <p class="card-text">Courses Enrolled</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">{{ progress_stats.completed_courses }}</h5>
+                    <p class="card-text">Courses Completed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">{{ progress_stats.total_books }}</h5>
+                    <p class="card-text">Books Started</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-warning text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">{{ progress_stats.completed_books }}</h5>
+                    <p class="card-text">Books Completed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Progress -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📚 Course Progress</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Average Progress: <span class="badge bg-primary">{{ progress_stats.avg_course_progress }}%</span></h6>
+                    <h6>Total Watching Hours: <span class="badge bg-info">{{ progress_stats.total_watching_hours }} hours</span></h6>
+                    <!-- Progress bar with inline styles (linter-friendly) -->
+                    <div class="progress mt-3">
+                        <div class="progress-bar" role="progressbar" 
+                             data-width="{{ progress_stats.avg_course_progress }}" 
+                             aria-valuenow="{{ progress_stats.avg_course_progress }}" 
+                             aria-valuemin="0" aria-valuemax="100">
+                            {{ progress_stats.avg_course_progress }}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">📖 Book Progress</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Average Progress: <span class="badge bg-success">{{ progress_stats.avg_book_progress }}%</span></h6>
+                    <h6>Total Reading Hours: <span class="badge bg-info">{{ progress_stats.total_reading_hours }} hours</span></h6>
+                    <!-- Progress bar with inline styles (linter-friendly) -->
+                    <div class="progress mt-3">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             data-width="{{ progress_stats.avg_book_progress }}" 
+                             aria-valuenow="{{ progress_stats.avg_book_progress }}" 
+                             aria-valuemin="0" aria-valuemax="100">
+                            {{ progress_stats.avg_book_progress }}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Watching Hours Report -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">📺 Top Courses by Watching Hours</h5>
+                </div>
+                <div class="card-body">
+                    {% if watching_report[0] %}
+                    <div class="list-group">
+                        {% for item in watching_report[0] %}
+                        <div class="list-group-item">
+                            <h6>{{ item[1].course_name if item[1] else 'Unknown Course' }}</h6>
+                            <p class="mb-1">
+                                <span class="badge bg-primary">{{ item[2].watching_hours }} hours</span>
+                                <span class="badge bg-secondary">{{ item[2].progress_percentage }}% complete</span>
+                            </p>
+                            <small>Last accessed: {{ item[2].last_accessed }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No course watching data available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📘 Top Books by Reading Hours</h5>
+                </div>
+                <div class="card-body">
+                    {% if watching_report[1] %}
+                    <div class="list-group">
+                        {% for item in watching_report[1] %}
+                        <div class="list-group-item">
+                            <h6>{{ item[1].title if item[1] else 'Unknown Book' }}</h6>
+                            <p class="mb-1">
+                                <span class="badge bg-success">{{ item[2].reading_hours }} hours</span>
+                                <span class="badge bg-secondary">{{ item[2].progress_percentage }}% complete</span>
+                            </p>
+                            <small>Last accessed: {{ item[2].last_accessed }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No book reading data available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4">
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+        <a href="/analytics" class="btn btn-info">View Analytics</a>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

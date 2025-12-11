@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    {% if error %}
+    <div class="alert alert-danger">
+        <h4>Error</h4>
+        <p>{{ error }}</p>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+    {% else %}
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">🧭 Learning Path: {{ domain }}</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Student:</strong> {{ student_name }} (ID: {{ student_id }})</p>
+                    <p><strong>Branch:</strong> {{ student_branch }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Semester:</strong> {{ student_semester }}</p>
+                    <p><strong>CGPA:</strong> 
+                        <span class="badge bg-{% if student_cgpa >= 8.5 %}success{% elif student_cgpa >= 7.0 %}warning{% else %}danger{% endif %}">
+                            {{ student_cgpa }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Path Steps -->
+    <div class="row">
+        {% for step in path %}
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="card-header {% if step.course_completed and step.book_completed %}bg-success text-white{% else %}bg-light{% endif %}">
+                    <h5 class="mb-0">
+                        Step {{ loop.index }}: 
+                        {% if step.course and step.book %}
+                            {{ step.course.course_name }} + {{ step.book.title }}
+                        {% elif step.course %}
+                            {{ step.course.course_name }}
+                        {% elif step.book %}
+                            {{ step.book.title }}
+                        {% endif %}
+                        {% if step.course_completed and step.book_completed %}
+                            <span class="badge bg-white text-success">✓ Completed</span>
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Course Section -->
+                        <div class="col-md-6">
+                            <h6>📚 Course: {{ step.course.course_name if step.course else 'Not Available' }}</h6>
+                            {% if step.course %}
+                            <p>
+                                <span class="badge bg-secondary">{{ step.course.domain }}</span>
+                                <span class="badge bg-primary">Semester {{ step.course.ideal_sem }}</span>
+                                {% if step.course.youtube_url %}
+                                <a href="{{ step.course.youtube_url }}" target="_blank" class="badge bg-danger">▶ YouTube</a>
+                                {% endif %}
+                            </p>
+                            <p>Progress: 
+                                <span class="badge bg-{% if step.course_progress >= 90 %}success{% elif step.course_progress >= 50 %}warning{% else %}secondary{% endif %}">
+                                    {{ step.course_progress }}%
+                                </span>
+                            </p>
+                            {% if step.course_progress > 0 %}
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" data-width="{{ step.course_progress }}"></div>
+                            </div>
+                            {% endif %}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Book Section -->
+                        <div class="col-md-6">
+                            <h6>📖 Book: {{ step.book.title if step.book else 'Not Available' }}</h6>
+                            {% if step.book %}
+                            <p>
+                                <small class="text-muted">by {{ step.book.author }}</small><br>
+                                <span class="badge bg-secondary">{{ step.book.domain }}</span>
+                                {% if step.book.youtube_url %}
+                                <a href="{{ step.book.youtube_url }}" target="_blank" class="badge bg-danger">▶ YouTube</a>
+                                {% endif %}
+                            </p>
+                            <p>Progress: 
+                                <span class="badge bg-{% if step.book_progress >= 90 %}success{% elif step.book_progress >= 50 %}warning{% else %}secondary{% endif %}">
+                                    {{ step.book_progress }}%
+                                </span>
+                            </p>
+                            {% if step.book_progress > 0 %}
+                            <div class="progress">
+                                <div class="progress-bar bg-success" role="progressbar" data-width="{{ step.book_progress }}"></div>
+                            </div>
+                            {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Prerequisites -->
+                    {% if step.prerequisites %}
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <strong>Prerequisites:</strong> 
+                            {% for prereq in step.prerequisites %}
+                                Step {{ prereq + 1 }}{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        </small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Navigation -->
+    <div class="mt-3">
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+        <a href="/student_progress/{{ student_id }}" class="btn btn-info">View Progress</a>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+course_id,course_name,department,level,credits,domain,ideal_sem,youtube_url
+1,Data Structures,CSE,200,3,Programming,3,https://www.youtube.com/playlist?list=PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P
+2,Algorithms,CSE,300,3,Programming,4,https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O
+3,Database Systems,CSE,300,3,Systems,4,https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y
+4,Operating Systems,CSE,300,3,Systems,5,https://www.youtube.com/playlist?list=PLB5DA82419C2D99B6
+5,Computer Networks,CSE,300,3,Networks,5,https://www.youtube.com/playlist?list=PLEiEAq2VkUULlNntbl2bcD0xSr9eMBpc
+6,Machine Learning,CSE,400,3,AI,6,https://www.youtube.com/playlist?list=PLJV_el3uVTsPy9oCRY30oBANKsImX_Z4d
+7,Artificial Intelligence,CSE,400,3,AI,7,https://www.youtube.com/playlist?list=PLUl4u3cNGP60B0PbqPRVYk72-NHts3Lx3
+8,Software Engineering,CSE,300,3,Systems,5,https://www.youtube.com/playlist?list=PLJ9pm_Rc9HesnkwKlal_buSIHA-jTZMpO
+9,Compiler Design,CSE,400,3,Systems,6,https://www.youtube.com/playlist?list=PLBlnK6fEyqRhgTgrq6BVu3f1-7AbVejz4
+10,Computer Architecture,CSE,300,3,Systems,4,https://www.youtube.com/playlist?list=PLB5DA82419C2D99B6
+11,Digital Electronics,ECE,200,3,Hardware,3,https://www.youtube.com/playlist?list=PLBlnK6fEyqRhgTgrq6BVu3f1-7AbVejz4
+12,Thermodynamics,ME,200,3,Systems,2,https://www.youtube.com/playlist?list=PLB5DA82419C2D99B6
+13,Calculus,MATH,100,3,Mathematics,1,https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+14,Physics,PHY,100,3,Science,1,https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+15,Linear Algebra,MATH,200,3,Mathematics,2,https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+16,Web Development,Beginner,3,Web,3,https://www.youtube.com/playlist?list=PL4C4720A6F225E07C
+17,Python Programming,Beginner,3,Programming,1,https://www.youtube.com/playlist?list=PL-osiE80TeTskrapNbzTqzchlRL34zfGJ
+18,Cloud Computing,CSE,400,3,Systems,7,https://www.youtube.com/playlist?list=PLy798APpNOpZcSyxW9gDsBaXZ8XMT9kHZ
+19,Data Science,CSE,400,3,AI,6,https://www.youtube.com/playlist?list=PLqFaTIg4myu8t5ycqvpS0ct2rgx38Tfig
+20,Cyber Security,CSE,300,3,Networks,5,https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh

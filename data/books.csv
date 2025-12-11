@@ -1,0 +1,21 @@
+book_id,title,author,domain,level,isbn,youtube_url
+1,Introduction to Algorithms,Cormen,Programming,300,9780262033848,https://www.youtube.com/playlist?list=PLUl4u3cNGP61Oq3tWYp6V_F-5jb5L2iHb
+2,Deep Learning,Ian Goodfellow,AI,400,9780262035613,https://www.youtube.com/playlist?list=PLkt2uSq6rBVctENoVBg1TpCC7OQi31AlC
+3,Operating System Concepts,Silberschatz,Systems,300,9781118063330,https://www.youtube.com/playlist?list=PLB5DA82419C2D99B6
+4,Computer Networks,Tanenbaum,Networks,300,9780132126953,https://www.youtube.com/playlist?list=PLEiEAq2VkUULlNntbl2bcD0xSr9eMBpc
+5,Database System Concepts,Korth,Systems,300,9780078022159,https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y
+6,Artificial Intelligence: A Modern Approach,Russell,AI,400,9780136042594,https://www.youtube.com/playlist?list=PLUl4u3cNGP60B0PbqPRVYk72-NHts3Lx3
+7,Clean Code,Robert Martin,Programming,200,9780132350884,https://www.youtube.com/playlist?list=PLJ9pm_Rc9HesnkwKlal_buSIHA-jTZMpO
+8,Design Patterns,Gamma,Programming,300,9780201633610,https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
+9,The Pragmatic Programmer,Hunt,Programming,200,9780135957059,https://www.youtube.com/playlist?list=PLJ9pm_Rc9HesnkwKlal_buSIHA-jTZMpO
+10,Python Crash Course,Eric Matthes,Programming,200,9781593279288,https://www.youtube.com/playlist?list=PL-osiE80TeTskrapNbzTqzchlRL34zfGJ
+11,Machine Learning Yearning,Andrew Ng,AI,400,9780999842904,https://www.youtube.com/playlist?list=PLkt2uSq6rBVctENoVBg1TpCC7OQi31AlC
+12,Computer Organization and Design,Patterson,Systems,300,9780124077263,https://www.youtube.com/playlist?list=PLB5DA82419C2D99B6
+13,Cryptography and Network Security,Stallings,Security,400,9780134444284,https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh
+14,Web Development with Node,Robin Wieruch,Web,300,9781692983563,https://www.youtube.com/playlist?list=PL4C4720A6F225E07C
+15,React in Action,Mark Thomas,Web,300,9781617293856,https://www.youtube.com/playlist?list=PL4C4720A6F225E07C
+16,Data Structures and Algorithms in Python,Goodrich,Programming,300,9781118290279,https://www.youtube.com/playlist?list=PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P
+17,Computer Vision,Szeliski,AI,400,9781848829343,https://www.youtube.com/playlist?list=PLkt2uSq6rBVctENoVBg1TpCC7OQi31AlC
+18,Distributed Systems,Tanenbaum,Systems,400,9781543057386,https://www.youtube.com/playlist?list=PLB5DA82419C2D99B6
+19,Cybersecurity Essentials,Charles Brooks,Security,300,9781119362395,https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh
+20,Cloud Computing,Thomas Erl,Systems,400,9780133387520,https://www.youtube.com/playlist?list=PLy798APpNOpZcSyxW9gDsBaXZ8XMT9kHZ

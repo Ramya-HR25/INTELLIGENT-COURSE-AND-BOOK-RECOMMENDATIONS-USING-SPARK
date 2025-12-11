@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow">
+    <h4>Intelligent CSE Course Recommendations</h4>
+    <p class="text-muted">Enter your student information to get personalized course recommendations</p>
+    
+    <form method="POST" action="/recommend">
+        <div class="mb-3">
+            <label class="form-label">Student ID (if existing)</label>
+            <input type="number" name="student_id" class="form-control" placeholder="Leave blank to register new student">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter your name">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Branch</label>
+            <select name="branch" class="form-control">
+                <option value="CSE">Computer Science & Engineering</option>
+                <option value="ECE">Electronics & Communication</option>
+                <option value="ME">Mechanical Engineering</option>
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Semester</label>
+            <select name="semester" class="form-control">
+                <option value="1">1st Semester</option>
+                <option value="2">2nd Semester</option>
+                <option value="3">3rd Semester</option>
+                <option value="4">4th Semester</option>
+                <option value="5">5th Semester</option>
+                <option value="6">6th Semester</option>
+                <option value="7">7th Semester</option>
+                <option value="8">8th Semester</option>
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">CGPA</label>
+            <input type="number" step="0.01" min="0" max="10" name="cgpa" class="form-control" placeholder="Enter your current CGPA (e.g., 8.5)">
+        </div>
+        
+        <button class="btn btn-primary">Get Intelligent Recommendations</button>
+    </form>
+</div>
+
+<div class="card mt-4 p-4 shadow">
+    <h5>About This System</h5>
+    <p>This intelligent recommendation system uses:</p>
+    <ul>
+        <li><strong>Hybrid Approach</strong>: Combines collaborative filtering and content-based filtering</li>
+        <li><strong>Smart Filtering</strong>: Considers your semester, CGPA, and branch</li>
+        <li><strong>Cold Start Handling</strong>: Provides recommendations even for new students</li>
+        <li><strong>Student Clustering</strong>: Groups students with similar learning patterns</li>
+    </ul>
+</div>
+
+{% endblock %}

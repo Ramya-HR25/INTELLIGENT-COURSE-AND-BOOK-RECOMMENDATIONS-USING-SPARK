@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    {% if error %}
+    <div class="alert alert-danger">
+        <h4>Error</h4>
+        <p>{{ error }}</p>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+    {% else %}
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📚 Unified Recommendations for {{ student_name }}</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Student ID:</strong> {{ student_id }}</p>
+                    <p><strong>Branch:</strong> {{ student_branch }}</p>
+                    <p><strong>Semester:</strong> {{ student_semester }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>CGPA:</strong> 
+                        <span class="badge bg-{% if student_cgpa >= 8.5 %}success{% elif student_cgpa >= 7.0 %}warning{% else %}danger{% endif %}">
+                            {{ student_cgpa }}
+                        </span>
+                    </p>
+                    {% if student_domains %}
+                    <p><strong>Interests:</strong> <span class="badge bg-info">{{ student_domains }}</span></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">🎓 Recommended Courses</h5>
+                </div>
+                <div class="card-body">
+                    {% if courses %}
+                    <div class="list-group">
+                        {% for course in courses %}
+                        <div class="list-group-item">
+                            <h6 class="mb-1">{{ course.course_name }}
+                                {% if course.youtube_url %}
+                                    <a href="{{ course.youtube_url }}" target="_blank" class="badge bg-danger">▶ YouTube</a>
+                                {% endif %}
+                            </h6>
+                            <p class="mb-1">
+                                <span class="badge bg-secondary">{{ course.domain }}</span>
+                                <span class="badge bg-primary">Rating: {{ course.pred_rating if course.pred_rating else course.avg_rating }}</span>
+                                {% if course.domain_match %}
+                                <span class="badge bg-success">✓ Match</span>
+                                {% endif %}
+                            </p>
+                            <small>Semester {{ course.ideal_sem }} • {{ course.credits }} credits</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No course recommendations available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">📖 Recommended Books</h5>
+                </div>
+                <div class="card-body">
+                    {% if books %}
+                    <div class="list-group">
+                        {% for book in books %}
+                        <div class="list-group-item">
+                            <h6 class="mb-1">{{ book.title }}
+                                {% if book.youtube_url %}
+                                    <a href="{{ book.youtube_url }}" target="_blank" class="badge bg-danger">▶ YouTube</a>
+                                {% endif %}
+                            </h6>
+                            <p class="mb-1">
+                                <small class="text-muted">by {{ book.author }}</small><br>
+                                <span class="badge bg-secondary">{{ book.domain }}</span>
+                                <span class="badge bg-primary">Rating: {{ book.avg_rating }}</span>
+                                {% if book.domain_match %}
+                                <span class="badge bg-success">✓ Match</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No book recommendations available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="/" class="btn btn-secondary">Back to Home</a>
+
+    {% endif %}
+</div>
+
+{% endblock %}

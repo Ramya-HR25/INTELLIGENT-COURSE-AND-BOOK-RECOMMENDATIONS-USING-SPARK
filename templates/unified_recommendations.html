@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    {% if error %}
+    <div class="alert alert-danger">
+        <h4>Error</h4>
+        <p>{{ error }}</p>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+    {% else %}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>📚 Unified Course & Book Recommendations</h4>
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Recommendations for {{ student_name }}</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Student ID:</strong> {{ student_id }}</p>
+                    <p><strong>Branch:</strong> {{ student_branch }}</p>
+                    <p><strong>Semester:</strong> {{ student_semester }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>CGPA:</strong> 
+                        <span class="badge bg-{% if student_cgpa >= 8.5 %}success{% elif student_cgpa >= 7.0 %}warning{% else %}danger{% endif %}">
+                            {{ student_cgpa }}
+                        </span>
+                    </p>
+                    {% if student_domains %}
+                    <p><strong>Interests:</strong> <span class="badge bg-info">{{ student_domains }}</span></p>
+                    {% endif %}
+                    <p><strong>Cluster:</strong> 
+                        <span class="badge bg-{% if student_cluster == 0 %}primary{% elif student_cluster == 1 %}success{% else %}warning{% endif %}">
+                            Cluster {{ student_cluster }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">📘 Recommended Courses</h5>
+                </div>
+                <div class="card-body">
+                    {% if courses %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Domain</th>
+                                    <th>Level</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for course in courses %}
+                                <tr>
+                                    <td>{{ course.course_name }}</td>
+                                    <td><span class="badge bg-secondary">{{ course.domain }}</span></td>
+                                    <td>{{ course.level }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if course.pred_rating >= 4.0 %}success{% elif course.pred_rating >= 3.0 %}warning{% else %}danger{% endif %}">
+                                            {{ course.pred_rating }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="/course_details/{{ course.course_id }}" class="btn btn-sm btn-outline-primary">Details</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No course recommendations available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📚 Recommended Books</h5>
+                </div>
+                <div class="card-body">
+                    {% if books %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Author</th>
+                                    <th>Domain</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for book in books %}
+                                <tr>
+                                    <td>{{ book.title }}</td>
+                                    <td>{{ book.author }}</td>
+                                    <td><span class="badge bg-secondary">{{ book.domain }}</span></td>
+                                    <td>
+                                        <span class="badge bg-{% if book.avg_rating >= 4.0 %}success{% elif book.avg_rating >= 3.0 %}warning{% else %}danger{% endif %}">
+                                            {{ book.avg_rating }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="/similar_books/{{ book.book_id }}" class="btn btn-sm btn-outline-info">Similar</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No book recommendations available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">🎯 Personalized Learning Paths</h5>
+        </div>
+        <div class="card-body">
+            <p>Based on your interests, we recommend exploring these learning paths:</p>
+            <div class="row">
+                {% set domains = student_domains.split(',') if student_domains else [] %}
+                {% if 'AI' in domains or 'Data' in domains %}
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">🤖 AI & Machine Learning</h5>
+                            <p class="card-text">Master artificial intelligence and machine learning techniques</p>
+                            <a href="/learning_path/{{ student_id }}/AI" class="btn btn-outline-warning">Explore Path</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if 'Web' in domains or 'Programming' in domains %}
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">🌐 Web Development</h5>
+                            <p class="card-text">Build modern web applications and services</p>
+                            <a href="/learning_path/{{ student_id }}/Web" class="btn btn-outline-info">Explore Path</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if 'Systems' in domains %}
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">💻 Systems Programming</h5>
+                            <p class="card-text">Deep dive into operating systems and system design</p>
+                            <a href="/learning_path/{{ student_id }}/Systems" class="btn btn-outline-primary">Explore Path</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            {% if domains|length == 0 %}
+            <p class="text-muted">Update your domain interests to get personalized learning paths.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

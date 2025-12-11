@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow">
+    <h4>Get CSE Course Recommendations</h4>
+    <p class="text-muted">Enter your student information to get personalized course recommendations</p>
+    
+    <form method="POST" action="/recommend">
+        <div class="mb-3">
+            <label class="form-label">Student ID (if existing)</label>
+            <input type="number" name="student_id" class="form-control" placeholder="Leave blank to register new student">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter your name">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Major</label>
+            <select name="major" class="form-control">
+                <option value="CSE">Computer Science & Engineering</option>
+                <option value="ECE">Electronics & Communication</option>
+                <option value="ME">Mechanical Engineering</option>
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Year</label>
+            <select name="year" class="form-control">
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+        </div>
+        
+        <button class="btn btn-primary">Get Recommendations</button>
+    </form>
+</div>
+
+{% endblock %}
